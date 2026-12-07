@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The prefix starts at 3 and contains every odd prime up to its last entry, in increasing order.",
+      "id": "prime-prefix",
+      "lean_fragment": "∀ (ps : List ℕ) (last : ℕ), (ps.head? = some 3 ∧ ps.getLast? = some last ∧\n    ps.Pairwise (· < ·) ∧ ∀ p : ℕ, p ∈ ps ↔ p.Prime ∧ Odd p ∧ p ≤ last)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive odd integer n, let H be the set of the first n odd primes.",
+      "id": "odd-length",
+      "lean_fragment": "→ Odd ps.length →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L divides P in the integers, L is prime, or exactly two primes q satisfy q ∣ L and q² ∤ L.",
+      "id": "integer-completeness",
+      "lean_fragment": "((ps.toFinset.sum (fun p => (p : ℤ))) ∣ (ps.toFinset.prod (fun p => (p : ℤ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write L for their sum and P for their product. Then at least one of the following holds. L divides P in the integers, L is prime",
+      "id": "sum-primality",
+      "lean_fragment": "(ps.toFinset.sum (fun p => p)).Prime",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "exactly two primes q satisfy q ∣ L and q² ∤ L.",
+      "id": "exact-once-primes",
+      "lean_fragment": "((ps.toFinset.sum (fun p => p)).primeFactors.filter\n        (fun q => ¬ q ^ 2 ∣ ps.toFinset.sum (fun p => p))).card = 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e0d386cc0380d85f66bad68ab531e4e59e117a12",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the entire initial segment and states the three journal alternatives for every positive odd length, using a filter for valuation one.",
+      "credit": "Theophilus Agama proposed Conjecture 3.1 in Complete Sets. This target follows the 2020 journal formulation. The later formal refutation is in TrureTuring’s AgamaOddPrimePrefix.result at 5946c2135a8058501e3e5253290a7f766ae1443c.",
+      "motivation": "For an odd-length prime prefix, completeness compares its additive and multiplicative structure. The journal conjecture gives primality and a prime-factor condition as alternative outcomes.",
+      "statement": "For each positive odd integer n, let H be the set of the first n odd primes. Write L for their sum and P for their product. Then at least one of the following holds. L divides P in the integers, L is prime, or exactly two primes q satisfy q ∣ L and q² ∤ L.",
+      "title": "Agama’s Conjecture 3.1 on odd prime prefixes (2020 journal edition)"
+    },
+    "zh": {
+      "contribution": "形式化刻画从 3 开始的完整奇素数初段，对每个正奇数长度保留全部三个分支，以筛选后计数表达指数恰为一的条件。",
+      "credit": "猜想出自 Theophilus Agama 的《Complete Sets》，此目标采用 2020 年期刊版。后续形式化否证见 TrureTuring 固定提交 5946c2135a8058501e3e5253290a7f766ae1443c 的 AgamaOddPrimePrefix.result。",
+      "motivation": "奇数长度的奇素数初段有自然的元素和及元素积，期刊猜想用完全性、元素和的素性及其素因子指数给出三个可能情形。",
+      "statement": "对每个正奇数 n，设 H 为前 n 个奇素数组成的集合。记元素和为 L，元素积为 P。则至少有一项成立。L 在整数中整除 P，L 是素数，或恰有两个素数 q 满足 q ∣ L 且 q² ∤ L。",
+      "title": "Agama《Complete Sets》猜想 3.1（2020 年期刊版奇素数初段）"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-223609-A1F7-AgamaOddPrimePrefixConjecture31Journal2020",
+  "review_scope": {
+    "boundary_cases": "The head condition excludes empty prefixes, Odd excludes even lengths, and n = 1 is valid. The terminal prime is included. A prime raised to exponent at least two contributes zero to the final count.",
+    "correspondence": {
+      "conclusion": "At least one of L ∣ P in ℤ, primality of L, or exactly two prime divisors of L with exponent one holds at each eligible prefix.",
+      "correspondence": "Use the sorted enumeration of H and last = pₙ from paper to Lean. From Lean to paper take n = ps.length and H = ps.toFinset. Strict order preserves cardinality and the membership equivalence ensures initiality. The set sums and product are then the displayed expressions.",
+      "definitions": "H is the finite set of entries of the strictly increasing prime list. L and P are its sum and product. Integer completeness is P = bL for some integer b. The displayed journal count sums one over all primes exactly dividing L.",
+      "hypotheses": "Every eligible list begins with 3, ends at last, is strictly increasing and has exactly the odd primes through last as elements. Its length is odd.",
+      "reviewer": "site-review-eViDXb20kLYVG5WeuGFPtNDPWzkDCytRhP0ZjjJ8jys",
+      "scope": "The target is the full positive conjecture of the 2020 journal edition, covering every positive odd length and all three alternatives. The preprints place a single bar under the prime sum.",
+      "source_statement": "Theophilus Agama, Complete Sets, DOI 10.1007/s13226-020-0433-5. Conjecture 3.1 on printed page 822 and Definition 3.1 on page 818 fix the three alternatives and integer completeness. The journal PDF has SHA-256 193060ba0195d16d37f580f38a8516cda49a51a8692e67d7d91911b0ae872012."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines a proposition. The interpretation uses standard list and finite-set operations, natural primality and primeFactors, and integer divides. The source correspondence is independent of the later Lean refutation.",
+    "domains": "Entries and endpoint are naturals and the prefix is finite. The divisibility branch is in ℤ. Primality and the prime divisor count are on the same positive sum considered in ℕ.",
+    "nonvacuity": "For ps = [3], last = 3, both integer completeness and primality hold. Infinitude of primes gives a prefix for every positive odd n.",
+    "preparer": "site-publication-e0d386cc0380d85f66bad68ab531e4e59e117a12",
+    "reviewer": "site-review-eViDXb20kLYVG5WeuGFPtNDPWzkDCytRhP0ZjjJ8jys",
+    "source_sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e",
+    "target_digest": "10cb5aeada62466c2e7cffed3f28acab7a1734d14eb812ddba0222ea22f1a60d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "Complete Sets, Indian J. Pure Appl. Math. 51(3) (2020), Definition 3.1, p. 818, and Conjecture 3.1, p. 822 (PDF page 6).",
+    "path": "README.md",
+    "prior_credit": "Theophilus Agama proposed Conjecture 3.1 in 2018. The 2020 journal edition gives the exponent-one count. The TrureTuring theorem AgamaOddPrimePrefix.result, at commit 5946c2135a8058501e3e5253290a7f766ae1443c, refutes the journal trichotomy using the first 93 odd primes. Their sum is 21035 = 5 × 7 × 601, and the endpoint is 491.",
+    "revision": "e0d386cc0380d85f66bad68ab531e4e59e117a12",
+    "sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e"
+  },
+  "source_digest": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e",
+  "sources": {
+    "README.md": {
+      "sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (ps : List ℕ) (last : ℕ), (ps.head? = some 3 ∧ ps.getLast? = some last ∧\n    ps.Pairwise (· < ·) ∧ ∀ p : ℕ, p ∈ ps ↔ p.Prime ∧ Odd p ∧ p ≤ last) → Odd ps.length →\n    ((ps.toFinset.sum (fun p => (p : ℤ))) ∣ (ps.toFinset.prod (fun p => (p : ℤ)))) ∨\n      (ps.toFinset.sum (fun p => p)).Prime ∨\n      ((ps.toFinset.sum (fun p => p)).primeFactors.filter\n        (fun q => ¬ q ^ 2 ∣ ps.toFinset.sum (fun p => p))).card = 2\n)\n",
+    "state": "preparing",
+    "target_digest": "10cb5aeada62466c2e7cffed3f28acab7a1734d14eb812ddba0222ea22f1a60d"
+  },
+  "target_id": "proposition"
+}
