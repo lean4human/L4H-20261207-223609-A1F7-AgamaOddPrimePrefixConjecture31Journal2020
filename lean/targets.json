@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261207-223609-A1F7-AgamaOddPrimePrefixConjecture31Journal2020",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive odd integer n, let H be the set of the first n odd primes. Write L for their sum and P for their product. Then at least one of the following holds. L divides P in the integers, L is prime, or exactly two primes q satisfy q ∣ L and q² ∤ L.",
+          "title": "Agama’s Conjecture 3.1 on odd prime prefixes (2020 journal edition)",
+          "value": "The journal formulation asks whether integer divisibility and primality can account for every odd-length prime prefix whose sum lacks exactly two exponent-one prime factors."
+        },
+        "zh": {
+          "statement": "对每个正奇数 n，设 H 为前 n 个奇素数组成的集合。记元素和为 L，元素积为 P。则至少有一项成立。L 在整数中整除 P，L 是素数，或恰有两个素数 q 满足 q ∣ L 且 q² ∤ L。",
+          "title": "Agama《Complete Sets》猜想 3.1（2020 年期刊版奇素数初段）",
+          "value": "期刊版把奇素数初段的和与积的整除关系、元素和的素性，以及元素和中指数恰为一的素因子个数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "Complete Sets, Indian J. Pure Appl. Math. 51(3) (2020), Definition 3.1, p. 818, and Conjecture 3.1, p. 822 (PDF page 6).",
+        "path": "README.md",
+        "prior_credit": "Theophilus Agama proposed Conjecture 3.1 in 2018. The 2020 journal edition gives the exponent-one count. The TrureTuring theorem AgamaOddPrimePrefix.result, at commit 5946c2135a8058501e3e5253290a7f766ae1443c, refutes the journal trichotomy using the first 93 odd primes. Their sum is 21035 = 5 × 7 × 601, and the endpoint is 491.",
+        "revision": "e0d386cc0380d85f66bad68ab531e4e59e117a12",
+        "sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e"
+      },
+      "state": "preparing",
+      "target_digest": "10cb5aeada62466c2e7cffed3f28acab7a1734d14eb812ddba0222ea22f1a60d"
+    }
+  }
 }
