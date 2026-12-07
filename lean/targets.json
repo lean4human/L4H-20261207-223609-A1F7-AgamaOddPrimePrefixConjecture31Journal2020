@@ -24,6 +24,30 @@
           "value": "期刊版把奇素数初段的和与积的整除关系、元素和的素性，以及元素和中指数恰为一的素因子个数联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The head condition excludes empty prefixes, Odd excludes even lengths, and n = 1 is valid. The terminal prime is included. A prime raised to exponent at least two contributes zero to the final count.",
+        "correspondence": {
+          "conclusion": "At least one of L ∣ P in ℤ, primality of L, or exactly two prime divisors of L with exponent one holds at each eligible prefix.",
+          "correspondence": "Use the sorted enumeration of H and last = pₙ from paper to Lean. From Lean to paper take n = ps.length and H = ps.toFinset. Strict order preserves cardinality and the membership equivalence ensures initiality. The set sums and product are then the displayed expressions.",
+          "definitions": "H is the finite set of entries of the strictly increasing prime list. L and P are its sum and product. Integer completeness is P = bL for some integer b. The displayed journal count sums one over all primes exactly dividing L.",
+          "hypotheses": "Every eligible list begins with 3, ends at last, is strictly increasing and has exactly the odd primes through last as elements. Its length is odd.",
+          "reviewer": "site-review-eViDXb20kLYVG5WeuGFPtNDPWzkDCytRhP0ZjjJ8jys",
+          "scope": "The target is the full positive conjecture of the 2020 journal edition, covering every positive odd length and all three alternatives. The preprints place a single bar under the prime sum.",
+          "source_statement": "Theophilus Agama, Complete Sets, DOI 10.1007/s13226-020-0433-5. Conjecture 3.1 on printed page 822 and Definition 3.1 on page 818 fix the three alternatives and integer completeness. The journal PDF has SHA-256 193060ba0195d16d37f580f38a8516cda49a51a8692e67d7d91911b0ae872012."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines a proposition. The interpretation uses standard list and finite-set operations, natural primality and primeFactors, and integer divides. The source correspondence is independent of the later Lean refutation.",
+        "domains": "Entries and endpoint are naturals and the prefix is finite. The divisibility branch is in ℤ. Primality and the prime divisor count are on the same positive sum considered in ℕ.",
+        "evidence": {
+          "audit_sha256": "f6fa578524ea2c0313f2c8e650696e17c7c2e1a97c6449fcb46b4294266ce258",
+          "owner_pull_request": 1,
+          "proposal_sha256": "062da0143063e20d38a74058f4c9bbc647b5464c4e8ecc8b866c74d2c3181d5f"
+        },
+        "nonvacuity": "For ps = [3], last = 3, both integer completeness and primality hold. Infinitude of primes gives a prefix for every positive odd n.",
+        "preparer": "site-publication-e0d386cc0380d85f66bad68ab531e4e59e117a12",
+        "reviewer": "site-review-eViDXb20kLYVG5WeuGFPtNDPWzkDCytRhP0ZjjJ8jys",
+        "source_sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e",
+        "target_digest": "10cb5aeada62466c2e7cffed3f28acab7a1734d14eb812ddba0222ea22f1a60d"
+      },
       "source": {
         "authors": [
           "Theophilus Agama"
@@ -34,7 +58,7 @@
         "revision": "e0d386cc0380d85f66bad68ab531e4e59e117a12",
         "sha256": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "10cb5aeada62466c2e7cffed3f28acab7a1734d14eb812ddba0222ea22f1a60d"
     }
   }

@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The head and last checks exclude an empty list. The prime and odd predicates exclude 0, 1, 2 and all composites. The bound is inclusive and admits the last prime.",
+      "clause": "prime-prefix",
+      "conclusion": "A list satisfying this antecedent is the first ps.length odd primes. Conversely, taking the sorted first n odd primes and its nth entry supplies all four conjuncts.",
+      "definitions": "The head and last are tied to actual list entries. Strict pairwise order gives distinct entries. The membership equivalence gives every odd prime through last and restricts all list entries to those primes.",
+      "dependencies": "List head, last, membership and Pairwise give the enumeration semantics, with Mathlib primality and parity on natural numbers.",
+      "hypotheses": "Page 822 specifies “the first n odd primes” and 3 = p₁ < p₂ ⋯ < pₙ. The Lean antecedent imposes both initiality and strict increasing order.",
+      "nonvacuity": "The list [3] and endpoint 3 meet the antecedent. For any positive n the first n odd primes exist by infinitude of primes.",
+      "quantifiers": "The arbitrary list and endpoint range over each sorted enumeration of the first n odd primes. The membership equivalence quantifies over every natural number.",
+      "scope_and_credit": "This prefix is the domain of Theophilus Agama’s Conjecture 3.1 on printed page 822. The quantification has no numerical upper cutoff.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one is included. Length zero and every even length are outside the hypotheses.",
+      "clause": "odd-length",
+      "conclusion": "Oddness restricts the prefix length. All three alternatives remain under this same hypothesis.",
+      "definitions": "The natural length ps.length equals the cardinality of the source set because the list is strictly increasing.",
+      "dependencies": "List.length and Mathlib Odd express the parity of the number of entries.",
+      "hypotheses": "Page 822 says “a set of odd length”. Positivity follows from head? = some 3 and also from natural oddness.",
+      "nonvacuity": "The length-one list [3] qualifies. The list [3, 5, 7] supplies a second admissible length.",
+      "quantifiers": "The universal binder and this implication impose the conclusion for every odd length represented by a valid prefix.",
+      "scope_and_credit": "The parity condition belongs to the input in Agama’s conjecture on printed page 822.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every admissible prefix contains 3 and has a positive sum. At length one sum and product are both 3.",
+      "clause": "integer-completeness",
+      "conclusion": "The sum divides the product. Finset.sum and Finset.prod apply to exactly the entries of H because the list has distinct entries.",
+      "definitions": "Definition 3.1 on page 818 says “there exists some b ∈ ℤ such that” ∏ᵢ aᵢ = b ∑ᵢ aᵢ. Commutativity of integer multiplication identifies this with L ∣ P.",
+      "dependencies": "Finset sum and product over ℤ and the usual Int divisibility relation implement Definition 3.1.",
+      "hypotheses": "Coercing each prime to ℤ before summing and multiplying gives the operations of the source definition on H.",
+      "nonvacuity": "The first three odd primes sum to 15 and have product 105, so completeness holds there with b = 7.",
+      "quantifiers": "The first alternative is evaluated for the current arbitrary prefix. Integer divisibility contains an existential multiplier b in ℤ.",
+      "scope_and_credit": "This is the first alternative on page 822, read in the section on completeness in ℤ and grounded in Definition 3.1 on page 818.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because L ≥ 3, the natural primality convention applies to the positive integer L throughout the domain.",
+      "clause": "sum-primality",
+      "conclusion": "The source displays ∑ᵢ₌₁ⁿ pᵢ = L and says “is prime”. The predicate is Nat.Prime on that sum.",
+      "definitions": "The natural sum of the same finite set of primes is L. Its cast equals the integer sum in the first branch.",
+      "dependencies": "The finite-set natural sum and Nat.Prime require only Mathlib. The cast of this sum preserves its value.",
+      "hypotheses": "The prefix hypothesis ensures that the addends are the first n odd primes, each occurring once.",
+      "nonvacuity": "At n = 1, L = 3 is prime. Completeness also holds, which the inclusive disjunction permits.",
+      "quantifiers": "Primality of the sum is a second alternative at each admissible prefix.",
+      "scope_and_credit": "Primality of L is Agama’s second alternative on page 822, in both the journal and preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 7 the sum 75 = 3 × 5² counts only 3. At n = 37 the sum 2745 = 3² × 5 × 61 counts 5 and 61.",
+      "clause": "exact-once-primes",
+      "conclusion": "Page 822 prints Ω(L) = 2 with Ω(L) = ∑_{p ∥ L} 1. One contribution per exactly dividing prime agrees with the cardinality of the filter.",
+      "definitions": "For positive L, membership in L.primeFactors means primality and divisibility by q. Filtering by ¬ q ^ 2 ∣ L keeps precisely the q with valuation one.",
+      "dependencies": "Mathlib Nat.mem_primeFactors gives primality, divisibility and a nonzero sum. Finset.filter and card implement the displayed count.",
+      "hypotheses": "Admissibility gives L ≥ 3, so the characterization of membership by prime and divides applies with its nonzero condition.",
+      "nonvacuity": "At n = 37 the sum is composite and cannot divide the squarefree product, so the third branch can supply the disjunction by itself.",
+      "quantifiers": "The third alternative counts all natural primes with the stated property for this L. The cardinality equality fixes the count at exactly two.",
+      "scope_and_credit": "The double bar is printed in the 2020 journal on page 822. arXiv:1802.05124v1 and v2 have a single bar on page 5 and yield a distinct prefix property.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "062da0143063e20d38a74058f4c9bbc647b5464c4e8ecc8b866c74d2c3181d5f",
+  "repository": "lean4human/L4H-20261207-223609-A1F7-AgamaOddPrimePrefixConjecture31Journal2020",
+  "reviewer_operation": "site-review-eViDXb20kLYVG5WeuGFPtNDPWzkDCytRhP0ZjjJ8jys",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read the fixed journal PDF directly. On page 822 Agama specifies “the first n odd primes” in a “set of odd length” starting at 3, and writes “Then either” before completeness, primality of the displayed sum, and Ω(L) = 2 with Ω(L) = ∑_{p ∥ L} 1. On page 818 Definition 3.1 uses an integer multiplier relating the product to the sum. The five literal anchors are from the frozen README required by the endpoint and are checked against these printed clauses. The two directions of the prefix correspondence account for the entire domain, while the three Lean disjuncts preserve the three source outcomes with inclusive or. The arXiv versions have p ∣ L. At lengths 7 and 37 the preprint and journal disjunctions differ in opposite directions. The other numbered conjectures and the final question concern separate objects.",
+  "source_digest": "b6d470c7a8670c553c3a3e7cc8b2fceafc7ae27c3dbf96f308613c791cc6fd4e",
+  "target_id": "proposition"
+}
